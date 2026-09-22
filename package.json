@@ -1,0 +1,11 @@
+{
+  "name": "com.llib.daynight",
+  "version": "1.0.0",
+  "displayName": "Day/Night System",
+  "description": "\uac8c\uc784\uc758 \uc804\uc5ed\uc801\uc778 \uc2dc\uac04\uacfc \ub0ae\uacfc \ubc24\uc744 \uad6c\ud604\ud569\ub2c8\ub2e4.",
+  "unity": "2022.0",
+  "author": {
+    "name": "LUMOS",
+    "email": "lumos5934@gmail.com"
+  }
+}
