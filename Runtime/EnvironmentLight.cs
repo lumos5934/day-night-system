@@ -13,12 +13,31 @@ namespace LLib
 
         private Light _light;
         private Light2D _light2D;
+        
+        private EnvironmentManager Manager => EnvironmentManager.Instance;
 
         private void Awake()
         {
             _light = GetComponent<Light>();
             _light2D = GetComponent<Light2D>();
-        
+        }
+
+        private void Start()
+        {
+            if (Manager == null)
+            {
+                enabled = false;
+            }
+            
+            Manager.environmentLights.Add(this);
+        }
+
+        private void OnDestroy()
+        {
+            if (Manager != null)
+            {
+                Manager.environmentLights.Remove(this);
+            }
         }
 
         public void Apply(float t)

@@ -1,10 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LLib
 {
     public class EnvironmentManager : MonoBehaviour
     {
-        [SerializeField] private EnvironmentLight[] _environmentLights;
+        public static EnvironmentManager Instance { get; private set; }
+
+        internal List<EnvironmentLight> environmentLights = new();
 
         [Header("Day / Night")] 
         [SerializeField, Range(0f, 24f)] private float _dayStartHour = 6f;
@@ -18,7 +21,21 @@ namespace LLib
         [SerializeField, Min(1f)] private float _realSecondsPerGameDay = 60f;
         [SerializeField, Range(0f, 24f)] private float _currentHour = 7;
 
-        public float CurrentHour => _currentHour;
+        public int CurrentHour => Mathf.FloorToInt(_currentHour);
+        public int CurrentMinute => Mathf.FloorToInt((_currentHour -  CurrentHour) * 60f);
+        
+        
+        private void Awake()
+        {
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
 
 
         private void Update()
@@ -26,7 +43,7 @@ namespace LLib
             UpdateGameTime();
 
             float t = GetDayNightTransitionValue();
-            foreach (var environmentLight in _environmentLights)
+            foreach (var environmentLight in environmentLights)
             {
                 environmentLight.Apply(t);
             }
