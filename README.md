@@ -2,15 +2,12 @@
 
 DayNightSystem은 게임 내 시간 흐름과 낮/밤 전환을 관리하는 패키지 입니다. `EnvironmentManager`가 시간을 흐르게 하고 낮/밤 전환 값을 계산하면, 각 `EnvironmentLight`가 그 값을 받아 자신의 `Light`/`Light2D` 컴포넌트에 색상과 광량을 보간 적용합니다.
 
-- [📦 Dependencies](#-dependencies)
-- [🔧 Usage](#-usage)
-- [📖 API](#-api)
 
 <br>
 <br>
 
 
-## 📦 Dependencies
+## Dependencies
 * **URP**
 
 
@@ -18,7 +15,7 @@ DayNightSystem은 게임 내 시간 흐름과 낮/밤 전환을 관리하는 패
 <br>
 
 
-## 🔧 Usage
+## Usage
 
 <img width="455" height="346" alt="image" src="https://github.com/user-attachments/assets/1489e888-58a1-400c-a1aa-b9d9bf70da2f" /> <br>
 씬에 `EnvironmentManager`를 배치하고, 낮/밤 전환에 관여할 `EnvironmentLight` 들을 배열에 등록합니다.
@@ -41,7 +38,7 @@ public class EnvironmentLight : MonoBehaviour
 <br>
 
 
-## 📖 API
+## API
 
 ### EnvironmentManager
 
